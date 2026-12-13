@@ -2084,6 +2084,17 @@ yt-live-chat-text-message-renderer yt-live-chat-author-chip,
 }
 #help { position: fixed; left: 12px; right: 12px; bottom: 12px; padding: 12px 16px; border-radius: 14px;
   background: #FFFDE5; color: #713232; font: 15px/1.4 system-ui, sans-serif; border: 2px solid #975D48; }
+
+/* Super Stickers: YouTube only sends the sticker's description, not the picture */
+yt-live-chat-paid-sticker-renderer #sticker-alt {
+  display: block;
+  padding: 2px 0 4px;
+  font-family: var(--bt-font);
+  font-size: var(--bt-size);
+  line-height: 1.2;
+  color: var(--bt-text);
+  animation: bt-hop .6s cubic-bezier(.2, 1.6, .4, 1) .35s both;
+}
 </style>
 <style id="chatcss"></style>
 </head><body>
