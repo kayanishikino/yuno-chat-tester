@@ -1806,6 +1806,8 @@ if (P.has('demo')){
 /* message text size: &fs=26 (12-48 px) */
 window.yunoSetFont = px => { px = +px; if (px >= 12 && px <= 48) document.documentElement.style.setProperty('--bt-size', px + 'px'); };
 if (P.get('fs')) window.yunoSetFont(P.get('fs'));
+window.yunoSetNameFont = px => { px = +px; if (px >= 10 && px <= 32) document.documentElement.style.setProperty('--bt-name-size', px + 'px'); };
+if (P.get('nfs')) window.yunoSetNameFont(P.get('nfs'));
 window.__yunoTest = {twitchLine, ytItem};
 if (TW_CHANNEL) connectTwitch();
 if (YT_KEY && (YT_VIDEO || YT_CHANNEL)) connectYouTube();
