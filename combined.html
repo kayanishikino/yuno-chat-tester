@@ -176,7 +176,10 @@ yt-live-chat-text-message-renderer #message {
   position: relative;
   display: block !important;
   margin: 0 !important;
-  padding: 30.2px 80px 29.8px 46.8px !important;
+  /* top/bottom space and line height follow the text size (same as before at 32px) */
+  padding: max(27px, calc(var(--bt-size) * .944)) 80px max(24px, calc(var(--bt-size) * .931)) 46.8px !important;
+  min-height: 86px;
+  box-sizing: border-box;
   border: 3px solid var(--bt-stroke) !important;
   border-radius: 21.5px;
   background:
@@ -189,7 +192,7 @@ yt-live-chat-text-message-renderer #message {
   font-family: var(--bt-font) !important;
   font-size: var(--bt-size) !important;
   font-weight: 400 !important;
-  line-height: 40px !important;
+  line-height: calc(var(--bt-size) * 1.25) !important;
   overflow-wrap: anywhere;
   box-shadow: none !important;
 }
@@ -906,7 +909,10 @@ body { overflow: hidden !important; }
   position: relative;
   display: block !important;
   margin: 0 !important;
-  padding: 30.2px 80px 29.8px 46.8px !important;
+  /* top/bottom space and line height follow the text size (same as before at 32px) */
+  padding: max(27px, calc(var(--bt-size) * .944)) 80px max(24px, calc(var(--bt-size) * .931)) 46.8px !important;
+  min-height: 86px;
+  box-sizing: border-box;
   border: 3px solid var(--bt-stroke) !important;
   border-radius: 21.5px;
   background:
@@ -919,7 +925,7 @@ body { overflow: hidden !important; }
   font-family: var(--bt-font) !important;
   font-size: var(--bt-size) !important;
   font-weight: 400 !important;
-  line-height: 40px !important;
+  line-height: calc(var(--bt-size) * 1.25) !important;
   overflow-wrap: anywhere;
   box-shadow: none !important;
 }
