@@ -4,17 +4,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Chat for Yuno Hanaki: Twitch and YouTube in one chat. Link: combined.html?channel=TWITCH_NAME&ytkey=YOUR_KEY&ytchannel=UC... (or &yt=VIDEO_ID). -->
 <style>/* Chat CSS for Yuno Hanaki */
-
 @import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Mochiy+Pop+One&display=swap');
 
 :root {
   /* tweak these */
-  --bt-size: 32px;         /* message text */
-  --bt-name-size: 20px;    /* name on the tag */
+  --bt-size: 32px;   /* message text */
+  --bt-name-size: 20px;   /* name on the tag */
   --bt-font: 'Lilita One', 'Mochiy Pop One', sans-serif;   /* Mochiy Pop One covers Japanese */
-  --bt-idle: running;      /* set to paused to stop the looping motion (tiger bob, star twinkle) */
-
-  /* artwork cut from the designs (nothing to host) */
+  --bt-idle: running;   /* set to paused to stop the looping motion (Toby bobbing, the sparkle twinkling) */
+  /* artwork */
   --bt-art-tiger: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-tiger.svg");
   --bt-art-bears: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-bears.svg");
   --bt-art-topbears: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-bears-top.svg");
@@ -24,8 +22,7 @@
   --bt-art-bows: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-bows.svg");
   --bt-art-bows-mem: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-bows-member.svg");
   --bt-art-ibows: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-bows-resub.svg");
-
-  /* regular viewer (Standard_chat) */
+  /* regular viewers */
   --bt-fill: #FFE8A1;
   --bt-stroke: #975D48;
   --bt-text: #713232;
@@ -37,50 +34,72 @@
   --bt-rib-top: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-top-standard.svg");
   --bt-rib-bot: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-bottom-standard.svg");
   --bt-bows: var(--bt-art-bows);
-  --bt-bows-l: -32.6px;
-  --bt-bows-t: 23.1px;
-  --bt-bows-w: 43.4px;
-  --bt-bows-h: 49.2px;
+  --bt-bows-l: -33px;
+  --bt-bows-t: 23px;
+  --bt-bows-w: 43px;
+  --bt-bows-h: 49px;
   --bt-tr: var(--bt-art-tiger);
-  --bt-tr-r: -14.6px;
-  --bt-tr-t: -33.1px;
-  --bt-tr-w: 91.1px;
-  --bt-tr-h: 95.6px;
+  --bt-tr-r: -15px;
+  --bt-tr-t: -33px;
+  --bt-tr-w: 91px;
+  --bt-tr-h: 96px;
   --bt-bl: var(--bt-art-bears);
-  --bt-bl-l: -5.8px;
-  --bt-bl-b: -6.6px;
-  --bt-bl-w: 68.1px;
-  --bt-bl-h: 42.9px;
+  --bt-bl-l: -6px;
+  --bt-bl-b: -7px;
+  --bt-bl-w: 68px;
+  --bt-bl-h: 43px;
   --bt-gl: var(--bt-art-glasses);
   --bt-gl-r: -7px;
   --bt-gl-b: -14px;
   --bt-gl-w: 62px;
-  --bt-gl-h: 41.6px;
+  --bt-gl-h: 42px;
   --bt-star: var(--bt-art-star);
-  --bt-star-r: 59.5px;
-  --bt-star-b: -8.8px;
-  --bt-star-w: 22.6px;
-  --bt-star-h: 22.6px;
+  --bt-star-r: 60px;
+  --bt-star-b: -9px;
+  --bt-star-w: 23px;
+  --bt-star-h: 23px;
   --bt-tr-anim: bt-tiger;
 }
 
 /* ---------- transparent background, hide the UI ---------- */
-html, body, yt-live-chat-app, yt-live-chat-renderer,
-yt-live-chat-item-list-renderer, #item-list, #items, #item-scroller,
-#item-offset, #contents, #chat, #chat-messages {
+html,
+body,
+yt-live-chat-app,
+yt-live-chat-renderer,
+yt-live-chat-item-list-renderer,
+#item-list,
+#items,
+#item-scroller,
+#item-offset,
+#contents,
+#chat,
+#chat-messages {
   background: transparent !important;
 }
-body { overflow: hidden !important; }
-#item-scroller { overflow: hidden !important; }
-::-webkit-scrollbar { display: none; }
 
-yt-live-chat-header-renderer, yt-live-chat-message-input-renderer,
-yt-live-chat-ticker-renderer, yt-live-chat-banner-manager,
+body {
+  overflow: hidden !important;
+}
+
+#item-scroller {
+  overflow: hidden !important;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+yt-live-chat-header-renderer,
+yt-live-chat-message-input-renderer,
+yt-live-chat-ticker-renderer,
+yt-live-chat-banner-manager,
 yt-live-chat-viewer-engagement-message-renderer,
 yt-live-chat-mode-change-message-renderer,
 yt-live-chat-restricted-participation-renderer,
 yt-live-chat-placeholder-item-renderer,
-#panel-pages, #show-more, #separator,
+#panel-pages,
+#show-more,
+#separator,
 yt-live-chat-text-message-renderer #author-photo,
 yt-live-chat-text-message-renderer #timestamp,
 yt-live-chat-text-message-renderer #menu,
@@ -88,9 +107,19 @@ yt-live-chat-text-message-renderer #inline-action-button-container,
 yt-live-chat-text-message-renderer #before-content-buttons {
   display: none !important;
 }
-yt-live-chat-item-list-renderer #items { padding: 50px 0 8px !important; }
-yt-live-chat-text-message-renderer:hover { background: none !important; }
-yt-live-chat-text-message-renderer #content { display: block !important; overflow: visible !important; }
+
+yt-live-chat-item-list-renderer #items {
+  padding: 50px 0 8px !important;
+}
+
+yt-live-chat-text-message-renderer:hover {
+  background: none !important;
+}
+
+yt-live-chat-text-message-renderer #content {
+  display: block !important;
+  overflow: visible !important;
+}
 
 /* ---------- message ---------- */
 yt-live-chat-text-message-renderer {
@@ -104,14 +133,14 @@ yt-live-chat-text-message-renderer {
   animation: bt-pop .5s cubic-bezier(.2, 1.5, .4, 1) both;
 }
 
-/* nothing inside a message may clip the corner art (YouTube/Twitch put overflow/containment on some of these boxes) */
+/* don't let YouTube/Twitch clip the corner art */
 yt-live-chat-text-message-renderer, yt-live-chat-text-message-renderer *:not(#author-name) {
   contain: none !important;
   overflow: visible !important;
   clip-path: none !important;
 }
 
-/* name tag: bear-ear tag from the design, stretches with the name */
+/* name tag with bear ears, stretches with the name */
 yt-live-chat-text-message-renderer yt-live-chat-author-chip {
   position: relative;
   z-index: 2;
@@ -122,8 +151,8 @@ yt-live-chat-text-message-renderer yt-live-chat-author-chip {
   box-sizing: border-box;
   height: 60px;
   min-width: 184px;
-  margin: 0 0 -20.7px 25.6px !important;
-  padding: 25.6px 24px 10.4px 24px !important;
+  margin: 0 0 -21px 26px !important;
+  padding: 26px 24px 10px 24px !important;
   background: none !important;
   border-style: solid;
   border-width: 0;
@@ -135,6 +164,7 @@ yt-live-chat-text-message-renderer yt-live-chat-author-chip {
   outline: 0 !important;
   box-shadow: none !important;
 }
+
 /* purple + yellow bows on the tag's left end */
 yt-live-chat-text-message-renderer yt-live-chat-author-chip::after {
   content: "";
@@ -148,9 +178,16 @@ yt-live-chat-text-message-renderer yt-live-chat-author-chip::after {
   animation: bt-wiggle .9s ease-in-out .35s both;
   pointer-events: none;
 }
-yt-live-chat-text-message-renderer yt-live-chat-author-chip::before { content: none !important; }
+
+yt-live-chat-text-message-renderer yt-live-chat-author-chip::before {
+  content: none !important;
+}
+
 /* long names get cut off with "…" so the tag never runs under the corner art */
-yt-live-chat-text-message-renderer yt-live-chat-author-chip { max-width: calc(100% - 150px) !important; }
+yt-live-chat-text-message-renderer yt-live-chat-author-chip {
+  max-width: calc(100% - 150px) !important;
+}
+
 yt-live-chat-text-message-renderer #author-name {
   display: block !important;
   min-width: 0 !important;
@@ -159,6 +196,7 @@ yt-live-chat-text-message-renderer #author-name {
   white-space: nowrap !important;
   text-overflow: ellipsis !important;
 }
+
 yt-live-chat-text-message-renderer #author-name {
   color: var(--bt-name) !important;
   font-family: var(--bt-font) !important;
@@ -176,12 +214,12 @@ yt-live-chat-text-message-renderer #message {
   position: relative;
   display: block !important;
   margin: 0 !important;
-  /* top/bottom space and line height follow the text size (same as before at 32px) */
-  padding: max(27px, calc(var(--bt-size) * .944)) 80px max(24px, calc(var(--bt-size) * .931)) 46.8px !important;
+  /* spacing follows the text size, with a minimum so the art always fits */
+  padding: max(27px, calc(var(--bt-size) * .944)) 80px max(24px, calc(var(--bt-size) * .931)) 47px !important;
   min-height: 86px;
   box-sizing: border-box;
   border: 3px solid var(--bt-stroke) !important;
-  border-radius: 21.5px;
+  border-radius: 22px;
   background:
     var(--bt-rib-bot) right bottom / 180px 160px no-repeat,
     var(--bt-rib-top) right top / 180px 160px no-repeat,
@@ -196,7 +234,8 @@ yt-live-chat-text-message-renderer #message {
   overflow-wrap: anywhere;
   box-shadow: none !important;
 }
-/* top-right: tiger plush (viewers, members, VIPs) or the two bear heads (mods, streamer) */
+
+/* top-right: Toby (viewers, members, VIPs) or two bear heads (mods, Yuno) */
 yt-live-chat-text-message-renderer #message::before {
   content: "";
   position: absolute;
@@ -207,10 +246,13 @@ yt-live-chat-text-message-renderer #message::before {
   z-index: 2;
   background: var(--bt-tr) center / contain no-repeat;
   transform-origin: 50% 85%;
-  animation: bt-peek .7s cubic-bezier(.2, 1.5, .4, 1) .15s both, var(--bt-tr-anim, bt-tiger) 3.2s ease-in-out 1.2s infinite;
+  animation:
+    bt-peek .7s cubic-bezier(.2, 1.5, .4, 1) .15s both,
+    var(--bt-tr-anim, bt-tiger) 3.2s ease-in-out 1.2s infinite;
   animation-play-state: running, var(--bt-idle);
   pointer-events: none;
 }
+
 /* bottom-right: round glasses */
 yt-live-chat-text-message-renderer #message::after {
   content: "";
@@ -225,7 +267,8 @@ yt-live-chat-text-message-renderer #message::after {
   animation: bt-glasses .55s cubic-bezier(.2, 1.6, .4, 1) .4s both;
   pointer-events: none;
 }
-/* bottom-left: bear heads (viewers, members, VIPs) or the dark bow (mods, streamer) */
+
+/* bottom-left: bear heads (viewers, members, VIPs) or the dark bow (mods, Yuno) */
 yt-live-chat-text-message-renderer::before {
   content: "";
   position: absolute;
@@ -239,6 +282,7 @@ yt-live-chat-text-message-renderer::before {
   animation: bt-hop .5s cubic-bezier(.2, 1.6, .4, 1) .3s both;
   pointer-events: none;
 }
+
 /* the little sparkle next to the glasses */
 yt-live-chat-text-message-renderer::after {
   content: "";
@@ -249,26 +293,47 @@ yt-live-chat-text-message-renderer::after {
   height: var(--bt-star-h);
   z-index: 3;
   background: var(--bt-star) center / contain no-repeat;
-  animation: bt-spin-in .6s cubic-bezier(.2, 1.5, .4, 1) .5s both, bt-twinkle 2.6s ease-in-out 1.3s infinite;
+  animation:
+    bt-spin-in .6s cubic-bezier(.2, 1.5, .4, 1) .5s both,
+    bt-twinkle 2.6s ease-in-out 1.3s infinite;
   animation-play-state: running, var(--bt-idle);
   pointer-events: none;
 }
 
-yt-live-chat-text-message-renderer #author-name #chip-badges { display: none !important; }
-yt-live-chat-text-message-renderer #chat-badges { display: inline-flex !important; align-items: center; gap: 2px; margin: 0 !important; }
-yt-live-chat-text-message-renderer #chat-badges yt-live-chat-author-badge-renderer,
-yt-live-chat-text-message-renderer #chat-badges img, yt-live-chat-text-message-renderer #chat-badges yt-icon {
-  display: none !important;  /* the designs show no badges on the tag */
-  width: 17px !important; height: 17px !important; margin: 0 !important;
-  color: var(--bt-name) !important; fill: var(--bt-name) !important;
+yt-live-chat-text-message-renderer #author-name #chip-badges {
+  display: none !important;
 }
-yt-live-chat-text-message-renderer #message img.emoji, yt-live-chat-text-message-renderer #message .emoji {
+
+yt-live-chat-text-message-renderer #chat-badges {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 2px;
+  margin: 0 !important;
+}
+
+yt-live-chat-text-message-renderer #chat-badges yt-live-chat-author-badge-renderer,
+yt-live-chat-text-message-renderer #chat-badges img,
+yt-live-chat-text-message-renderer #chat-badges yt-icon {
+  display: none !important;   /* no badges on the tag */
+  width: 17px !important;
+  height: 17px !important;
+  margin: 0 !important;
+  color: var(--bt-name) !important;
+  fill: var(--bt-name) !important;
+}
+
+yt-live-chat-text-message-renderer #message img.emoji,
+yt-live-chat-text-message-renderer #message .emoji {
   width: calc(var(--bt-size) * 1.3) !important;
   height: calc(var(--bt-size) * 1.3) !important;
   vertical-align: -0.3em !important;
   margin: 0 1px !important;
 }
-yt-live-chat-text-message-renderer #message a { color: inherit !important; text-decoration: underline !important; }
+
+yt-live-chat-text-message-renderer #message a {
+  color: inherit !important;
+  text-decoration: underline !important;
+}
 
 /* ---------- chat types (later ones win if someone has several badges) ---------- */
 yt-live-chat-text-message-renderer[author-type="member"] {
@@ -283,32 +348,33 @@ yt-live-chat-text-message-renderer[author-type="member"] {
   --bt-rib-top: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-top-standard.svg");
   --bt-rib-bot: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-bottom-member.svg");
   --bt-bows: var(--bt-art-bows-mem);
-  --bt-bows-l: -32.6px;
-  --bt-bows-t: 23.1px;
-  --bt-bows-w: 43.4px;
-  --bt-bows-h: 49.2px;
+  --bt-bows-l: -33px;
+  --bt-bows-t: 23px;
+  --bt-bows-w: 43px;
+  --bt-bows-h: 49px;
   --bt-tr: var(--bt-art-tiger);
-  --bt-tr-r: -14.6px;
-  --bt-tr-t: -33.1px;
-  --bt-tr-w: 91.1px;
-  --bt-tr-h: 95.6px;
+  --bt-tr-r: -15px;
+  --bt-tr-t: -33px;
+  --bt-tr-w: 91px;
+  --bt-tr-h: 96px;
   --bt-bl: var(--bt-art-bears);
-  --bt-bl-l: -5.8px;
-  --bt-bl-b: -6.6px;
-  --bt-bl-w: 68.1px;
-  --bt-bl-h: 42.9px;
+  --bt-bl-l: -6px;
+  --bt-bl-b: -7px;
+  --bt-bl-w: 68px;
+  --bt-bl-h: 43px;
   --bt-gl: var(--bt-art-glasses);
   --bt-gl-r: -7px;
   --bt-gl-b: -14px;
   --bt-gl-w: 62px;
-  --bt-gl-h: 41.6px;
+  --bt-gl-h: 42px;
   --bt-star: var(--bt-art-star);
-  --bt-star-r: 59.5px;
-  --bt-star-b: -8.8px;
-  --bt-star-w: 22.6px;
-  --bt-star-h: 22.6px;
+  --bt-star-r: 60px;
+  --bt-star-b: -9px;
+  --bt-star-w: 23px;
+  --bt-star-h: 23px;
   --bt-tr-anim: bt-tiger;
 }
+
 yt-live-chat-text-message-renderer[author-type="moderator"] {
   --bt-fill: #975D48;
   --bt-stroke: #713232;
@@ -321,32 +387,33 @@ yt-live-chat-text-message-renderer[author-type="moderator"] {
   --bt-rib-top: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-top-mod.svg");
   --bt-rib-bot: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-bottom-mod.svg");
   --bt-bows: var(--bt-art-bows);
-  --bt-bows-l: -32.6px;
-  --bt-bows-t: 23.1px;
-  --bt-bows-w: 43.4px;
-  --bt-bows-h: 49.2px;
+  --bt-bows-l: -33px;
+  --bt-bows-t: 23px;
+  --bt-bows-w: 43px;
+  --bt-bows-h: 49px;
   --bt-tr: var(--bt-art-topbears);
-  --bt-tr-r: -17.1px;
-  --bt-tr-t: -22.2px;
-  --bt-tr-w: 55.3px;
-  --bt-tr-h: 76.3px;
+  --bt-tr-r: -17px;
+  --bt-tr-t: -22px;
+  --bt-tr-w: 55px;
+  --bt-tr-h: 76px;
   --bt-bl: var(--bt-art-darkbow);
-  --bt-bl-l: -13.8px;
-  --bt-bl-b: -12.2px;
-  --bt-bl-w: 53.8px;
-  --bt-bl-h: 38.7px;
+  --bt-bl-l: -14px;
+  --bt-bl-b: -12px;
+  --bt-bl-w: 54px;
+  --bt-bl-h: 39px;
   --bt-gl: var(--bt-art-glasses);
   --bt-gl-r: -7px;
   --bt-gl-b: -14px;
   --bt-gl-w: 62px;
-  --bt-gl-h: 41.6px;
+  --bt-gl-h: 42px;
   --bt-star: var(--bt-art-star);
-  --bt-star-r: 59.5px;
-  --bt-star-b: -8.8px;
-  --bt-star-w: 22.6px;
-  --bt-star-h: 22.6px;
+  --bt-star-r: 60px;
+  --bt-star-b: -9px;
+  --bt-star-w: 23px;
+  --bt-star-h: 23px;
   --bt-tr-anim: bt-sway;
 }
+
 yt-live-chat-text-message-renderer[author-type="owner"] {
   --bt-fill: #D6CAFF;
   --bt-stroke: #6A51C0;
@@ -355,45 +422,50 @@ yt-live-chat-text-message-renderer[author-type="owner"] {
   --bt-tag: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-tag-streamer.svg");
   --bt-pat: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-plaid.svg");
   --bt-pat-size: 54px 54px;
-  --bt-pat-pos: 45.6px 48.0px;
+  --bt-pat-pos: 46px 48px;
   --bt-rib-top: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-top-streamer.svg");
   --bt-rib-bot: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-bottom-streamer.svg");
   --bt-bows: var(--bt-art-bows);
-  --bt-bows-l: -32.6px;
-  --bt-bows-t: 23.1px;
-  --bt-bows-w: 43.4px;
-  --bt-bows-h: 49.2px;
+  --bt-bows-l: -33px;
+  --bt-bows-t: 23px;
+  --bt-bows-w: 43px;
+  --bt-bows-h: 49px;
   --bt-tr: var(--bt-art-topbears);
-  --bt-tr-r: -17.1px;
-  --bt-tr-t: -22.2px;
-  --bt-tr-w: 55.3px;
-  --bt-tr-h: 76.3px;
+  --bt-tr-r: -17px;
+  --bt-tr-t: -22px;
+  --bt-tr-w: 55px;
+  --bt-tr-h: 76px;
   --bt-bl: var(--bt-art-darkbow);
-  --bt-bl-l: -13.8px;
-  --bt-bl-b: -12.2px;
-  --bt-bl-w: 53.8px;
-  --bt-bl-h: 38.7px;
+  --bt-bl-l: -14px;
+  --bt-bl-b: -12px;
+  --bt-bl-w: 54px;
+  --bt-bl-h: 39px;
   --bt-gl: var(--bt-art-glasses);
   --bt-gl-r: -7px;
   --bt-gl-b: -14px;
   --bt-gl-w: 62px;
-  --bt-gl-h: 41.6px;
+  --bt-gl-h: 42px;
   --bt-star: var(--bt-art-star);
-  --bt-star-r: 59.5px;
-  --bt-star-b: -8.8px;
-  --bt-star-w: 22.6px;
-  --bt-star-h: 22.6px;
+  --bt-star-r: 60px;
+  --bt-star-b: -9px;
+  --bt-star-w: 23px;
+  --bt-star-h: 23px;
   --bt-tr-anim: bt-sway;
 }
 
-/* ---------- Super Chats (Super_chat design), stickers, new members ---------- */
-:is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) {
+/* ---------- Super Chats, stickers, new members ---------- */
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) {
   display: block !important;
   margin: 64px 20px 26px 14px !important;
   padding: 0 !important;
   animation: bt-pop .55s cubic-bezier(.2, 1.5, .4, 1) both;
 }
-:is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) #card {
+
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) #card {
   position: relative;
   border-radius: 20px !important;
   overflow: visible !important;
@@ -401,103 +473,216 @@ yt-live-chat-text-message-renderer[author-type="owner"] {
   box-shadow: 0 0 0 3px #975D48 !important;
   font-family: var(--bt-font) !important;
 }
-/* header keeps YouTube's tier colour (red in the design = the $100 tier), with a shine passing over */
-:is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) #header {
+
+/* header keeps YouTube's tier colour, with a shine passing over */
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) #header {
   position: static !important;
   min-height: 0 !important;
-  padding: 10.8px 80px 8.1px 44.3px !important;
+  padding: 11px 80px 8px 44px !important;
   border-bottom: 3px solid #FFC862 !important;
   border-radius: 20px 20px 0 0 !important;
-  background-image: linear-gradient(105deg, transparent 35%, rgba(255,253,229,.45) 50%, transparent 65%), none !important;
+  background-image:
+    linear-gradient(105deg, transparent 35%, rgba(255,253,229,.45) 50%, transparent 65%),
+    none !important;
   background-size: 60% 100%, auto !important;
   background-repeat: no-repeat !important;
   animation: bt-shine 1.4s ease-in-out .5s both;
 }
-yt-live-chat-membership-item-renderer #header { background-color: #FFC862 !important; }
-:is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) #author-photo, :is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) :is(#timestamp, #menu) { display: none !important; }
-/* brown name with a cream outline, like the design */
-:is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) :is(#author-name, #purchase-amount, #purchase-amount-column, #purchase-amount-chip, #header-subtext, #header-primary-text) {
+
+yt-live-chat-membership-item-renderer #header {
+  background-color: #FFC862 !important;
+}
+
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) #author-photo,
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) :is(#timestamp, #menu) {
+  display: none !important;
+}
+
+/* brown name with a cream outline */
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) :is(#author-name, #purchase-amount, #purchase-amount-column, #purchase-amount-chip, #header-subtext, #header-primary-text) {
   color: #713232 !important;
   font-family: var(--bt-font) !important;
   font-weight: 400 !important;
-  text-shadow: 2px 0 #FFFDE5, -2px 0 #FFFDE5, 0 2px #FFFDE5, 0 -2px #FFFDE5,
-               1.4px 1.4px #FFFDE5, -1.4px 1.4px #FFFDE5, 1.4px -1.4px #FFFDE5, -1.4px -1.4px #FFFDE5 !important;
+  text-shadow:
+    2px 0 #FFFDE5,
+    -2px 0 #FFFDE5,
+    0 2px #FFFDE5,
+    0 -2px #FFFDE5,
+    1px 1px #FFFDE5,
+    -1px 1px #FFFDE5,
+    1px -1px #FFFDE5,
+    -1px -1px #FFFDE5 !important;
   background: none !important;
   margin: 0 !important;
   padding: 0 !important;
 }
-:is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) #author-name { font-size: 24px !important; line-height: 28px !important; display: block !important; max-width: 100% !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
-:is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) :is(#author-name-chip, #header-content, #header-content-primary-column) { min-width: 0 !important; max-width: 100% !important; }
-:is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) #content img.emoji { width: 22px !important; height: 22px !important; vertical-align: -5px !important; }
-:is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) :is(#purchase-amount, #purchase-amount-column, #purchase-amount-chip, #header-subtext, #header-primary-text) { font-size: 17px !important; line-height: 20px !important; }
-:is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) :is(#purchase-amount-column, #header-subtext, #header-primary-text) { margin-top: 1px !important; }
-:is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) #purchase-amount::before { content: "donated "; }
-:is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) #content {
+
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) #author-name {
+  font-size: 24px !important;
+  line-height: 28px !important;
+  display: block !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) :is(#author-name-chip, #header-content, #header-content-primary-column) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) #content img.emoji {
+  width: 22px !important;
+  height: 22px !important;
+  vertical-align: -5px !important;
+}
+
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) :is(#purchase-amount, #purchase-amount-column, #purchase-amount-chip, #header-subtext, #header-primary-text) {
+  font-size: 17px !important;
+  line-height: 20px !important;
+}
+
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) :is(#purchase-amount-column, #header-subtext, #header-primary-text) {
+  margin-top: 1px !important;
+}
+
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) #purchase-amount::before {
+  content: "donated ";
+}
+
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) #content {
   position: static !important;
-  padding: 10.8px 80px 16.7px 43.8px !important;
+  padding: 11px 80px 17px 44px !important;
   border-radius: 0 0 20px 20px !important;
-  background: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-bottom-superchat.svg") right bottom / 180px 160px no-repeat, url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-dash-standard.svg") 0 0 / 30px 30px, #FFE8A1 !important;
+  background:
+    url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-bottom-superchat.svg") right bottom / 180px 160px no-repeat,
+    url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-dash-standard.svg") 0 0 / 30px 30px,
+    #FFE8A1 !important;
   color: #713232 !important;
   font-family: var(--bt-font) !important;
   font-size: 17px !important;
   font-weight: 400 !important;
   line-height: 22px !important;
 }
-:is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) #content :is(#message, *) { color: #713232 !important; font: inherit !important; }
-/* tiger top-right */
-:is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) #card::before {
+
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) #content :is(#message, *) {
+  color: #713232 !important;
+  font: inherit !important;
+}
+
+/* Toby top-right */
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) #card::before {
   content: "";
   position: absolute;
-  right: -14.6px; top: -33.1px; width: 91.1px; height: 95.6px;
+  right: -15px;
+  top: -33px;
+  width: 91px;
+  height: 96px;
   z-index: 3;
   background: var(--bt-art-tiger) center / contain no-repeat;
   transform-origin: 50% 85%;
-  animation: bt-peek .7s cubic-bezier(.2, 1.5, .4, 1) .15s both, bt-tiger 3.2s ease-in-out 1.2s infinite;
+  animation:
+    bt-peek .7s cubic-bezier(.2, 1.5, .4, 1) .15s both,
+    bt-tiger 3.2s ease-in-out 1.2s infinite;
   animation-play-state: running, var(--bt-idle);
   pointer-events: none;
 }
+
 /* bows top-left */
-:is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) #card::after {
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) #card::after {
   content: "";
   position: absolute;
-  left: -9.9px; top: -19.1px; width: 43.4px; height: 49.2px;
+  left: -10px;
+  top: -19px;
+  width: 43px;
+  height: 49px;
   z-index: 3;
   background: var(--bt-art-bows) center / contain no-repeat;
   transform-origin: 65% 55%;
   animation: bt-wiggle .9s ease-in-out .35s both;
   pointer-events: none;
 }
+
 /* bears bottom-left */
-:is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) #content::before {
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) #content::before {
   content: "";
   position: absolute;
-  left: -8.8px; bottom: -12.7px; width: 68.1px; height: 42.9px;
+  left: -9px;
+  bottom: -13px;
+  width: 68px;
+  height: 43px;
   z-index: 3;
   background: var(--bt-art-bears) center / contain no-repeat;
   animation: bt-hop .5s cubic-bezier(.2, 1.6, .4, 1) .3s both;
   pointer-events: none;
 }
+
 /* glasses bottom-right */
-:is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) #content::after {
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) #content::after {
   content: "";
   position: absolute;
-  right: -7px; bottom: -13.4px; width: 62px; height: 41.6px;
+  right: -7px;
+  bottom: -13px;
+  width: 62px;
+  height: 42px;
   z-index: 3;
   background: var(--bt-art-glasses) center / contain no-repeat;
   animation: bt-glasses .55s cubic-bezier(.2, 1.6, .4, 1) .4s both;
   pointer-events: none;
 }
+
 /* sparkle */
-:is(yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, yt-live-chat-membership-item-renderer) #header::after {
+:is(yt-live-chat-paid-message-renderer,
+    yt-live-chat-paid-sticker-renderer,
+    yt-live-chat-membership-item-renderer) #header::after {
   content: "";
   position: absolute;
-  right: 56.5px; bottom: -11.2px; width: 22.6px; height: 22.6px;
+  right: 57px;
+  bottom: -11px;
+  width: 23px;
+  height: 23px;
   z-index: 3;
   background: var(--bt-art-star) center / contain no-repeat;
-  animation: bt-spin-in .6s cubic-bezier(.2, 1.5, .4, 1) .5s both, bt-twinkle 2.6s ease-in-out 1.3s infinite;
+  animation:
+    bt-spin-in .6s cubic-bezier(.2, 1.5, .4, 1) .5s both,
+    bt-twinkle 2.6s ease-in-out 1.3s infinite;
   animation-play-state: running, var(--bt-idle);
   pointer-events: none;
 }
+
 /* Super Stickers: name + amount on top, the sticker below */
 yt-live-chat-paid-sticker-renderer #card {
   display: flex !important;
@@ -505,28 +690,55 @@ yt-live-chat-paid-sticker-renderer #card {
   align-items: flex-start !important;
   gap: 6px;
   padding: 16px 80px 20px 45px !important;
-  background: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-bottom-superchat.svg") right bottom / 180px 160px no-repeat, url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-dash-standard.svg") 0 0 / 30px 30px, #FFE8A1 !important;
+  background:
+    url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-bottom-superchat.svg") right bottom / 180px 160px no-repeat,
+    url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-dash-standard.svg") 0 0 / 30px 30px,
+    #FFE8A1 !important;
 }
-yt-live-chat-paid-sticker-renderer #author-info { display: flex !important; align-items: center; gap: 8px; background: none !important; padding: 0 !important; }
-yt-live-chat-paid-sticker-renderer #content {
-  display: block !important; padding: 0 !important; background: none !important; border-radius: 0 !important;
-}
-yt-live-chat-paid-sticker-renderer #content::before, yt-live-chat-paid-sticker-renderer #content::after { content: none !important; }
-yt-live-chat-paid-sticker-renderer #sticker-container { background: none !important; padding: 0 !important; }
-yt-live-chat-paid-sticker-renderer #sticker { width: 96px !important; height: 96px !important; animation: bt-hop .6s cubic-bezier(.2, 1.6, .4, 1) .35s both; }
-/* ---------- gifted memberships (Gifted_chat design) ---------- */
 
+yt-live-chat-paid-sticker-renderer #author-info {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  background: none !important;
+  padding: 0 !important;
+}
+
+yt-live-chat-paid-sticker-renderer #content {
+  display: block !important;
+  padding: 0 !important;
+  background: none !important;
+  border-radius: 0 !important;
+}
+
+yt-live-chat-paid-sticker-renderer #content::before,
+yt-live-chat-paid-sticker-renderer #content::after {
+  content: none !important;
+}
+
+yt-live-chat-paid-sticker-renderer #sticker-container {
+  background: none !important;
+  padding: 0 !important;
+}
+
+yt-live-chat-paid-sticker-renderer #sticker {
+  width: 96px !important;
+  height: 96px !important;
+  animation: bt-hop .6s cubic-bezier(.2, 1.6, .4, 1) .35s both;
+}
+
+/* ---------- gifted memberships ---------- */
 ytd-sponsorships-live-chat-gift-purchase-announcement-renderer {
   position: relative;
   margin: 34px 22px 26px 18px !important;
-  padding: 27.5px 84px 26.5px 46.2px !important;
+  padding: 28px 84px 27px 46px !important;
   min-height: 106px;
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
   box-sizing: border-box;
   border: 3px solid #8C242E !important;
-  border-radius: 21.5px !important;
+  border-radius: 22px !important;
   background:
     url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-bottom-mod.svg") right bottom / 180px 160px no-repeat,
     url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-top-mod.svg") right top / 180px 160px no-repeat,
@@ -543,69 +755,128 @@ ytd-sponsorships-live-chat-gift-purchase-announcement-renderer {
   box-shadow: none !important;
   animation: bt-pop .55s cubic-bezier(.2, 1.5, .4, 1) both;
 }
-ytd-sponsorships-live-chat-gift-purchase-announcement-renderer * { position: static !important; background-color: transparent !important; }
-ytd-sponsorships-live-chat-gift-purchase-announcement-renderer :is(b, strong) { font-weight: 400 !important; }
+
+ytd-sponsorships-live-chat-gift-purchase-announcement-renderer * {
+  position: static !important;
+  background-color: transparent !important;
+}
+
+ytd-sponsorships-live-chat-gift-purchase-announcement-renderer :is(b, strong) {
+  font-weight: 400 !important;
+}
+
 /* purple + yellow bears top-right */
 ytd-sponsorships-live-chat-gift-purchase-announcement-renderer::before {
-  content: ""; position: absolute;
-  right: -17.1px; top: -22.2px; width: 55.3px; height: 76.3px;
-  z-index: 3; background: var(--bt-art-topbears) center / contain no-repeat;
+  content: "";
+  position: absolute;
+  right: -17px;
+  top: -22px;
+  width: 55px;
+  height: 76px;
+  z-index: 3;
+  background: var(--bt-art-topbears) center / contain no-repeat;
   transform-origin: 50% 85%;
-  animation: bt-peek .7s cubic-bezier(.2, 1.5, .4, 1) .15s both, bt-sway 3.2s ease-in-out 1.2s infinite;
+  animation:
+    bt-peek .7s cubic-bezier(.2, 1.5, .4, 1) .15s both,
+    bt-sway 3.2s ease-in-out 1.2s infinite;
   animation-play-state: running, var(--bt-idle);
   pointer-events: none;
 }
+
 /* bows top-left */
 ytd-sponsorships-live-chat-gift-purchase-announcement-renderer::after {
-  content: ""; position: absolute;
-  left: -9.9px; top: -19.1px; width: 43.4px; height: 49.2px;
-  z-index: 3; background: var(--bt-art-bows) center / contain no-repeat;
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: -19px;
+  width: 43px;
+  height: 49px;
+  z-index: 3;
+  background: var(--bt-art-bows) center / contain no-repeat;
   transform-origin: 65% 55%;
   animation: bt-wiggle .9s ease-in-out .35s both;
   pointer-events: none;
 }
+
 /* dark bow bottom-left */
 ytd-sponsorships-live-chat-gift-purchase-announcement-renderer #header::before {
-  content: ""; position: absolute;
-  left: -16.8px; bottom: -15.2px; width: 53.8px; height: 38.7px;
-  z-index: 3; background: var(--bt-art-darkbow) center / contain no-repeat;
+  content: "";
+  position: absolute;
+  left: -17px;
+  bottom: -15px;
+  width: 54px;
+  height: 39px;
+  z-index: 3;
+  background: var(--bt-art-darkbow) center / contain no-repeat;
   transform-origin: 50% 100%;
   animation: bt-hop .5s cubic-bezier(.2, 1.6, .4, 1) .3s both;
   pointer-events: none;
 }
+
 /* glasses bottom-right */
 ytd-sponsorships-live-chat-gift-purchase-announcement-renderer #header::after {
-  content: ""; position: absolute;
-  right: -7px; bottom: -14px; width: 62px; height: 41.6px;
-  z-index: 3; background: var(--bt-art-glasses) center / contain no-repeat;
+  content: "";
+  position: absolute;
+  right: -7px;
+  bottom: -14px;
+  width: 62px;
+  height: 42px;
+  z-index: 3;
+  background: var(--bt-art-glasses) center / contain no-repeat;
   transform-origin: 50% 60%;
   animation: bt-glasses .55s cubic-bezier(.2, 1.6, .4, 1) .4s both;
   pointer-events: none;
 }
+
 /* sparkle */
 ytd-sponsorships-live-chat-gift-purchase-announcement-renderer ytd-sponsorships-live-chat-header-renderer::after {
-  content: ""; position: absolute;
-  right: 56.5px; bottom: -11.8px; width: 22.6px; height: 22.6px;
-  z-index: 3; background: var(--bt-art-star) center / contain no-repeat;
-  animation: bt-spin-in .6s cubic-bezier(.2, 1.5, .4, 1) .5s both, bt-twinkle 2.6s ease-in-out 1.3s infinite;
+  content: "";
+  position: absolute;
+  right: 57px;
+  bottom: -12px;
+  width: 23px;
+  height: 23px;
+  z-index: 3;
+  background: var(--bt-art-star) center / contain no-repeat;
+  animation:
+    bt-spin-in .6s cubic-bezier(.2, 1.5, .4, 1) .5s both,
+    bt-twinkle 2.6s ease-in-out 1.3s infinite;
   animation-play-state: running, var(--bt-idle);
   pointer-events: none;
 }
 
-:is(ytd-sponsorships-live-chat-gift-purchase-announcement-renderer, ytd-sponsorships-live-chat-gift-redemption-announcement-renderer) :is(#author-photo, #timestamp, #gift-image, img, yt-img-shadow, #menu) { display: none !important; }
-:is(ytd-sponsorships-live-chat-gift-purchase-announcement-renderer, ytd-sponsorships-live-chat-gift-redemption-announcement-renderer) :is(#header, ytd-sponsorships-live-chat-header-renderer, #content, #header-content, #author-name-chip) {
-  display: inline !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important;
+:is(ytd-sponsorships-live-chat-gift-purchase-announcement-renderer,
+    ytd-sponsorships-live-chat-gift-redemption-announcement-renderer) :is(#author-photo, #timestamp, #gift-image, img, yt-img-shadow, #menu) {
+  display: none !important;
 }
-:is(ytd-sponsorships-live-chat-gift-purchase-announcement-renderer, ytd-sponsorships-live-chat-gift-redemption-announcement-renderer) :is(#author-name, #primary-text, #message, #primary-text *) {
-  display: inline !important; font: inherit !important; color: #FFFDE5 !important; margin: 0 !important; padding: 0 !important;
-}
-:is(ytd-sponsorships-live-chat-gift-purchase-announcement-renderer, ytd-sponsorships-live-chat-gift-redemption-announcement-renderer) #author-name::after { content: " "; }
 
-/* ---------- gift membership received (yuno_gift_received design): slim brown pill ---------- */
+:is(ytd-sponsorships-live-chat-gift-purchase-announcement-renderer,
+    ytd-sponsorships-live-chat-gift-redemption-announcement-renderer) :is(#header, ytd-sponsorships-live-chat-header-renderer, #content, #header-content, #author-name-chip) {
+  display: inline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+
+:is(ytd-sponsorships-live-chat-gift-purchase-announcement-renderer,
+    ytd-sponsorships-live-chat-gift-redemption-announcement-renderer) :is(#author-name, #primary-text, #message, #primary-text *) {
+  display: inline !important;
+  font: inherit !important;
+  color: #FFFDE5 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:is(ytd-sponsorships-live-chat-gift-purchase-announcement-renderer,
+    ytd-sponsorships-live-chat-gift-redemption-announcement-renderer) #author-name::after {
+  content: " ";
+}
+
+/* ---------- gift membership received: slim brown pill ---------- */
 ytd-sponsorships-live-chat-gift-redemption-announcement-renderer {
   display: block !important;
   margin: 8px 18px 10px 10px !important;
-  padding: 6.2px 28px 5.8px !important;
+  padding: 6px 28px 6px !important;
   border: 2px solid #713232 !important;
   border-radius: 16px !important;
   background: #975D48 !important;
@@ -619,80 +890,183 @@ ytd-sponsorships-live-chat-gift-redemption-announcement-renderer {
   box-shadow: none !important;
   animation: bt-pop .45s cubic-bezier(.2, 1.5, .4, 1) both;
 }
-ytd-sponsorships-live-chat-gift-redemption-announcement-renderer :is(#author-photo, #timestamp, img, yt-img-shadow, #menu) { display: none !important; }
-ytd-sponsorships-live-chat-gift-redemption-announcement-renderer :is(#content, #author-name, #message, #message *) {
-  display: inline !important; margin: 0 !important; padding: 0 !important;
-  font: inherit !important; color: #FFFDE5 !important; background: none !important;
+
+ytd-sponsorships-live-chat-gift-redemption-announcement-renderer :is(#author-photo, #timestamp, img, yt-img-shadow, #menu) {
+  display: none !important;
 }
-ytd-sponsorships-live-chat-gift-redemption-announcement-renderer #author-name::after { content: " "; }
+
+ytd-sponsorships-live-chat-gift-redemption-announcement-renderer :is(#content, #author-name, #message, #message *) {
+  display: inline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font: inherit !important;
+  color: #FFFDE5 !important;
+  background: none !important;
+}
+
+ytd-sponsorships-live-chat-gift-redemption-announcement-renderer #author-name::after {
+  content: " ";
+}
 
 /* ---------- motion ---------- */
 @keyframes bt-pop {
-  from { opacity: 0; transform: translateY(16px) scale(.94); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
+
 @keyframes bt-wiggle {
-  0%, 100% { transform: rotate(0); }
-  25% { transform: rotate(-14deg) scale(1.1); }
-  55% { transform: rotate(9deg); }
-  80% { transform: rotate(-3deg); }
+  0%, 100% {
+    transform: rotate(0);
+  }
+
+  25% {
+    transform: rotate(-14deg) scale(1.1);
+  }
+
+  55% {
+    transform: rotate(9deg);
+  }
+
+  80% {
+    transform: rotate(-3deg);
+  }
 }
+
 @keyframes bt-peek {
-  from { transform: translateY(26px) scale(.6); opacity: 0; }
-  to   { transform: none; opacity: 1; }
+  from {
+    transform: translateY(26px) scale(.6);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
+
 @keyframes bt-hop {
-  from { transform: translateY(12px) scale(.5); opacity: 0; }
-  to   { transform: none; opacity: 1; }
+  from {
+    transform: translateY(12px) scale(.5);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
+
 @keyframes bt-glasses {
-  from { transform: translateX(14px) rotate(25deg) scale(.6); opacity: 0; }
-  to   { transform: none; opacity: 1; }
+  from {
+    transform: translateX(14px) rotate(25deg) scale(.6);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
+
 @keyframes bt-spin-in {
-  from { transform: rotate(-180deg) scale(0); opacity: 0; }
-  to   { transform: none; opacity: 1; }
+  from {
+    transform: rotate(-180deg) scale(0);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
+
 /* idle loops */
 @keyframes bt-tiger {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  50% { transform: translateY(-3px) rotate(-3deg); }
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  50% {
+    transform: translateY(-3px) rotate(-3deg);
+  }
 }
+
 @keyframes bt-sway {
-  0%, 100% { transform: rotate(0); }
-  30% { transform: rotate(-6deg); }
-  65% { transform: rotate(4deg); }
+  0%, 100% {
+    transform: rotate(0);
+  }
+
+  30% {
+    transform: rotate(-6deg);
+  }
+
+  65% {
+    transform: rotate(4deg);
+  }
 }
+
 @keyframes bt-twinkle {
-  0%, 70%, 100% { transform: scale(1) rotate(0); }
-  80% { transform: scale(1.35) rotate(20deg); }
-  90% { transform: scale(.9) rotate(-8deg); }
+  0%, 70%, 100% {
+    transform: scale(1) rotate(0);
+  }
+
+  80% {
+    transform: scale(1.35) rotate(20deg);
+  }
+
+  90% {
+    transform: scale(.9) rotate(-8deg);
+  }
 }
-@keyframes bt-none { }
+
+@keyframes bt-none {
+}
+
 @keyframes bt-fade {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
+
 @keyframes bt-shine {
-  from { background-position: -160% 0, 0 0; }
-  to   { background-position: 260% 0, 0 0; }
+  from {
+    background-position: -160% 0, 0 0;
+  }
+
+  to {
+    background-position: 260% 0, 0 0;
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+  }
 }
 </style>
 <style>/* Chat CSS for Yuno Hanaki */
-
 @import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Mochiy+Pop+One&display=swap');
 
 :root {
   /* tweak these */
-  --bt-size: 32px;         /* message text */
-  --bt-name-size: 20px;    /* name on the tag */
+  --bt-size: 32px;   /* message text */
+  --bt-name-size: 20px;   /* name on the tag */
   --bt-font: 'Lilita One', 'Mochiy Pop One', sans-serif;   /* Mochiy Pop One covers Japanese */
-  --bt-idle: running;      /* set to paused to stop the looping motion (tiger bob, star twinkle) */
-
-  /* artwork cut from the designs (nothing to host) */
+  --bt-idle: running;   /* set to paused to stop the looping motion (Toby bobbing, the sparkle twinkling) */
+  /* artwork */
   --bt-art-tiger: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-tiger.svg");
   --bt-art-bears: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-bears.svg");
   --bt-art-topbears: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-bears-top.svg");
@@ -702,8 +1076,7 @@ ytd-sponsorships-live-chat-gift-redemption-announcement-renderer #author-name::a
   --bt-art-bows: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-bows.svg");
   --bt-art-bows-mem: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-bows-member.svg");
   --bt-art-ibows: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-bows-resub.svg");
-
-  /* regular viewer (Standard_chat) */
+  /* regular viewers */
   --bt-fill: #FFE8A1;
   --bt-stroke: #975D48;
   --bt-text: #713232;
@@ -715,52 +1088,80 @@ ytd-sponsorships-live-chat-gift-redemption-announcement-renderer #author-name::a
   --bt-rib-top: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-top-standard.svg");
   --bt-rib-bot: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-bottom-standard.svg");
   --bt-bows: var(--bt-art-bows);
-  --bt-bows-l: -32.6px;
-  --bt-bows-t: 23.1px;
-  --bt-bows-w: 43.4px;
-  --bt-bows-h: 49.2px;
+  --bt-bows-l: -33px;
+  --bt-bows-t: 23px;
+  --bt-bows-w: 43px;
+  --bt-bows-h: 49px;
   --bt-tr: var(--bt-art-tiger);
-  --bt-tr-r: -14.6px;
-  --bt-tr-t: -33.1px;
-  --bt-tr-w: 91.1px;
-  --bt-tr-h: 95.6px;
+  --bt-tr-r: -15px;
+  --bt-tr-t: -33px;
+  --bt-tr-w: 91px;
+  --bt-tr-h: 96px;
   --bt-bl: var(--bt-art-bears);
-  --bt-bl-l: -5.8px;
-  --bt-bl-b: -6.6px;
-  --bt-bl-w: 68.1px;
-  --bt-bl-h: 42.9px;
+  --bt-bl-l: -6px;
+  --bt-bl-b: -7px;
+  --bt-bl-w: 68px;
+  --bt-bl-h: 43px;
   --bt-gl: var(--bt-art-glasses);
   --bt-gl-r: -7px;
   --bt-gl-b: -14px;
   --bt-gl-w: 62px;
-  --bt-gl-h: 41.6px;
+  --bt-gl-h: 42px;
   --bt-star: var(--bt-art-star);
-  --bt-star-r: 59.5px;
-  --bt-star-b: -8.8px;
-  --bt-star-w: 22.6px;
-  --bt-star-h: 22.6px;
+  --bt-star-r: 60px;
+  --bt-star-b: -9px;
+  --bt-star-w: 23px;
+  --bt-star-h: 23px;
   --bt-tr-anim: bt-tiger;
 }
 
 /* ---------- transparent background, hide the UI ---------- */
-html, body, #root, .chat-room, .chat-room__content, .chat-shell,
-.stream-chat, .chat-list, .chat-list--default, .chat-list--other,
-.chat-scrollable-area__message-container, .scrollable-area,
-.simplebar-scroll-content, .simplebar-content, .chat-room__content > div {
+html,
+body,
+#root,
+.chat-room,
+.chat-room__content,
+.chat-shell,
+.stream-chat,
+.chat-list,
+.chat-list--default,
+.chat-list--other,
+.chat-scrollable-area__message-container,
+.scrollable-area,
+.simplebar-scroll-content,
+.simplebar-content,
+.chat-room__content > div {
   background: transparent !important;
   border: 0 !important;
 }
-body { overflow: hidden !important; }
-::-webkit-scrollbar { display: none; }
+
+body {
+  overflow: hidden !important;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
 
 .stream-chat-header,
-.chat-input, .chat-input__buttons-container, [data-a-target="chat-input"],
-.community-highlight-stack__card, .community-highlight-stack__scroll-area--disable,
-.chat-scroll-footer__placeholder, [data-a-target="chat-welcome-message"],
-.chat-line__status, .chat-paused-footer, .chat-room__notifications,
-.pinned-chat__message, .channel-leaderboard, .chat-line__timestamp,
-.chat-line__reply-icon, .chat-line__icons, .chat-line__message-highlight,
-.reply-line--mentioned, .chat-line__message-container > .chat-line__reply-line,
+.chat-input,
+.chat-input__buttons-container,
+[data-a-target="chat-input"],
+.community-highlight-stack__card,
+.community-highlight-stack__scroll-area--disable,
+.chat-scroll-footer__placeholder,
+[data-a-target="chat-welcome-message"],
+.chat-line__status,
+.chat-paused-footer,
+.chat-room__notifications,
+.pinned-chat__message,
+.channel-leaderboard,
+.chat-line__timestamp,
+.chat-line__reply-icon,
+.chat-line__icons,
+.chat-line__message-highlight,
+.reply-line--mentioned,
+.chat-line__message-container > .chat-line__reply-line,
 .chat-author__intl-login,
 .chat-line__username-container + span[aria-hidden="true"],
 .chat-line__message span[aria-hidden="true"]:not([class]),
@@ -780,8 +1181,8 @@ body { overflow: hidden !important; }
   padding: 0 !important;
   border-radius: 0 !important;
 }
-.chat-scrollable-area__message-container :not(.chat-line__message, .user-notice-line, .announcement-line, .chat-line__raid):has(.chat-line__message)
-  > :not(.chat-line__message, .user-notice-line, .announcement-line, .chat-line__raid):not(:has(.chat-line__message)):not(:empty) {
+
+.chat-scrollable-area__message-container :not(.chat-line__message, .user-notice-line, .announcement-line, .chat-line__raid):has(.chat-line__message) > :not(.chat-line__message, .user-notice-line, .announcement-line, .chat-line__raid):not(:has(.chat-line__message)):not(:empty) {
   display: block !important;
   position: relative;
   z-index: 4;
@@ -799,8 +1200,8 @@ body { overflow: hidden !important; }
   box-shadow: none !important;
   animation: bt-pop .45s cubic-bezier(.2, 1.5, .4, 1) both;
 }
-.chat-scrollable-area__message-container :not(.chat-line__message, .user-notice-line, .announcement-line, .chat-line__raid):has(.chat-line__message)
-  > :not(.chat-line__message, .user-notice-line, .announcement-line, .chat-line__raid):not(:has(.chat-line__message)) * {
+
+.chat-scrollable-area__message-container :not(.chat-line__message, .user-notice-line, .announcement-line, .chat-line__raid):has(.chat-line__message) > :not(.chat-line__message, .user-notice-line, .announcement-line, .chat-line__raid):not(:has(.chat-line__message)) * {
   color: #FFFDE5 !important;
   font: inherit !important;
   background: none !important;
@@ -809,14 +1210,23 @@ body { overflow: hidden !important; }
   padding: 0 !important;
   display: inline !important;
 }
-.chat-scrollable-area__message-container :not(.chat-line__message, .user-notice-line, .announcement-line, .chat-line__raid):has(.chat-line__message)
-  > :not(.chat-line__message, .user-notice-line, .announcement-line, .chat-line__raid):not(:has(.chat-line__message)) :is(svg, button, [role="button"], figure) {
+
+.chat-scrollable-area__message-container :not(.chat-line__message, .user-notice-line, .announcement-line, .chat-line__raid):has(.chat-line__message) > :not(.chat-line__message, .user-notice-line, .announcement-line, .chat-line__raid):not(:has(.chat-line__message)) :is(svg, button, [role="button"], figure) {
   display: none !important;
 }
-.chat-scrollable-area__message-container { padding: 50px 0 8px !important; }
-.chat-line__message:hover, .chat-line__message *:hover { background-color: transparent !important; }
-.chat-line__message > div, .chat-line__message-container,
-.chat-line__message-container > div, .chat-line__no-background {
+
+.chat-scrollable-area__message-container {
+  padding: 50px 0 8px !important;
+}
+
+.chat-line__message:hover, .chat-line__message *:hover {
+  background-color: transparent !important;
+}
+
+.chat-line__message > div,
+.chat-line__message-container,
+.chat-line__message-container > div,
+.chat-line__no-background {
   display: block !important;
   position: static !important;
   padding: 0 !important;
@@ -837,14 +1247,14 @@ body { overflow: hidden !important; }
   animation: bt-pop .5s cubic-bezier(.2, 1.5, .4, 1) both;
 }
 
-/* nothing inside a message may clip the corner art (YouTube/Twitch put overflow/containment on some of these boxes) */
+/* don't let YouTube/Twitch clip the corner art */
 .chat-line__message, .chat-line__message *:not(.chat-line__username) {
   contain: none !important;
   overflow: visible !important;
   clip-path: none !important;
 }
 
-/* name tag: bear-ear tag from the design, stretches with the name */
+/* name tag with bear ears, stretches with the name */
 .chat-line__username-container {
   position: relative;
   z-index: 2;
@@ -855,8 +1265,8 @@ body { overflow: hidden !important; }
   box-sizing: border-box;
   height: 60px;
   min-width: 184px;
-  margin: 0 0 -20.7px 25.6px !important;
-  padding: 25.6px 24px 10.4px 24px !important;
+  margin: 0 0 -21px 26px !important;
+  padding: 26px 24px 10px 24px !important;
   background: none !important;
   border-style: solid;
   border-width: 0;
@@ -868,6 +1278,7 @@ body { overflow: hidden !important; }
   outline: 0 !important;
   box-shadow: none !important;
 }
+
 /* purple + yellow bows on the tag's left end */
 .chat-line__username-container::after {
   content: "";
@@ -881,9 +1292,16 @@ body { overflow: hidden !important; }
   animation: bt-wiggle .9s ease-in-out .35s both;
   pointer-events: none;
 }
-.chat-line__username-container::before { content: none !important; }
+
+.chat-line__username-container::before {
+  content: none !important;
+}
+
 /* long names get cut off with "…" so the tag never runs under the corner art */
-.chat-line__username-container { max-width: calc(100% - 150px) !important; }
+.chat-line__username-container {
+  max-width: calc(100% - 150px) !important;
+}
+
 .chat-line__username-container > .chat-line__username {
   display: block !important;
   min-width: 0 !important;
@@ -892,6 +1310,7 @@ body { overflow: hidden !important; }
   white-space: nowrap !important;
   text-overflow: ellipsis !important;
 }
+
 .chat-line__username, .chat-line__username *, .chat-author__display-name {
   color: var(--bt-name) !important;
   font-family: var(--bt-font) !important;
@@ -909,12 +1328,12 @@ body { overflow: hidden !important; }
   position: relative;
   display: block !important;
   margin: 0 !important;
-  /* top/bottom space and line height follow the text size (same as before at 32px) */
-  padding: max(27px, calc(var(--bt-size) * .944)) 80px max(24px, calc(var(--bt-size) * .931)) 46.8px !important;
+  /* spacing follows the text size, with a minimum so the art always fits */
+  padding: max(27px, calc(var(--bt-size) * .944)) 80px max(24px, calc(var(--bt-size) * .931)) 47px !important;
   min-height: 86px;
   box-sizing: border-box;
   border: 3px solid var(--bt-stroke) !important;
-  border-radius: 21.5px;
+  border-radius: 22px;
   background:
     var(--bt-rib-bot) right bottom / 180px 160px no-repeat,
     var(--bt-rib-top) right top / 180px 160px no-repeat,
@@ -929,7 +1348,8 @@ body { overflow: hidden !important; }
   overflow-wrap: anywhere;
   box-shadow: none !important;
 }
-/* top-right: tiger plush (viewers, members, VIPs) or the two bear heads (mods, streamer) */
+
+/* top-right: Toby (viewers, members, VIPs) or two bear heads (mods, Yuno) */
 .chat-line__message :is([data-a-target="chat-line-message-body"], .message)::before {
   content: "";
   position: absolute;
@@ -940,10 +1360,13 @@ body { overflow: hidden !important; }
   z-index: 2;
   background: var(--bt-tr) center / contain no-repeat;
   transform-origin: 50% 85%;
-  animation: bt-peek .7s cubic-bezier(.2, 1.5, .4, 1) .15s both, var(--bt-tr-anim, bt-tiger) 3.2s ease-in-out 1.2s infinite;
+  animation:
+    bt-peek .7s cubic-bezier(.2, 1.5, .4, 1) .15s both,
+    var(--bt-tr-anim, bt-tiger) 3.2s ease-in-out 1.2s infinite;
   animation-play-state: running, var(--bt-idle);
   pointer-events: none;
 }
+
 /* bottom-right: round glasses */
 .chat-line__message :is([data-a-target="chat-line-message-body"], .message)::after {
   content: "";
@@ -958,7 +1381,8 @@ body { overflow: hidden !important; }
   animation: bt-glasses .55s cubic-bezier(.2, 1.6, .4, 1) .4s both;
   pointer-events: none;
 }
-/* bottom-left: bear heads (viewers, members, VIPs) or the dark bow (mods, streamer) */
+
+/* bottom-left: bear heads (viewers, members, VIPs) or the dark bow (mods, Yuno) */
 .chat-line__message::before {
   content: "";
   position: absolute;
@@ -972,6 +1396,7 @@ body { overflow: hidden !important; }
   animation: bt-hop .5s cubic-bezier(.2, 1.6, .4, 1) .3s both;
   pointer-events: none;
 }
+
 /* the little sparkle next to the glasses */
 .chat-line__message::after {
   content: "";
@@ -982,25 +1407,37 @@ body { overflow: hidden !important; }
   height: var(--bt-star-h);
   z-index: 3;
   background: var(--bt-star) center / contain no-repeat;
-  animation: bt-spin-in .6s cubic-bezier(.2, 1.5, .4, 1) .5s both, bt-twinkle 2.6s ease-in-out 1.3s infinite;
+  animation:
+    bt-spin-in .6s cubic-bezier(.2, 1.5, .4, 1) .5s both,
+    bt-twinkle 2.6s ease-in-out 1.3s infinite;
   animation-play-state: running, var(--bt-idle);
   pointer-events: none;
 }
 
-.chat-line__username-container .chat-badge,
-.chat-line__username-container img {
-  display: none !important;  /* the designs show no badges on the tag */
-  width: 17px !important; height: 17px !important;
-  margin: 0 2px 0 0 !important; vertical-align: middle !important;
+.chat-line__username-container .chat-badge, .chat-line__username-container img {
+  display: none !important;   /* no badges on the tag */
+  width: 17px !important;
+  height: 17px !important;
+  margin: 0 2px 0 0 !important;
+  vertical-align: middle !important;
 }
-.chat-line__message :is([data-a-target="chat-line-message-body"], .message) * { color: var(--bt-text) !important; font: inherit !important; }
+
+.chat-line__message :is([data-a-target="chat-line-message-body"], .message) * {
+  color: var(--bt-text) !important;
+  font: inherit !important;
+}
+
 .chat-line__message .chat-line__message--emote, .chat-line__message .chat-image {
   width: auto !important;
   height: calc(var(--bt-size) * 1.3) !important;
   vertical-align: -0.3em !important;
   margin: 0 1px !important;
 }
-.chat-line__message .link-fragment { text-decoration: underline !important; }
+
+.chat-line__message .link-fragment {
+  text-decoration: underline !important;
+}
+
 .chat-line__message .mention-fragment {
   padding: 0 6px !important;
   border-radius: 99px;
@@ -1008,7 +1445,8 @@ body { overflow: hidden !important; }
 }
 
 /* ---------- chat types (later ones win if someone has several badges) ---------- */
-.chat-line__message:is(:has(.chat-badge:is([alt*="Subscriber" i], [aria-label*="Subscriber" i])), :has(.chat-badge:is([alt*="Founder" i], [aria-label*="Founder" i]))) {
+.chat-line__message:is(:has(.chat-badge:is([alt*="Subscriber" i], [aria-label*="Subscriber" i])),
+                       :has(.chat-badge:is([alt*="Founder" i], [aria-label*="Founder" i]))) {
   --bt-fill: #FFC862;
   --bt-stroke: #975D48;
   --bt-text: #713232;
@@ -1020,32 +1458,33 @@ body { overflow: hidden !important; }
   --bt-rib-top: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-top-standard.svg");
   --bt-rib-bot: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-bottom-member.svg");
   --bt-bows: var(--bt-art-bows-mem);
-  --bt-bows-l: -32.6px;
-  --bt-bows-t: 23.1px;
-  --bt-bows-w: 43.4px;
-  --bt-bows-h: 49.2px;
+  --bt-bows-l: -33px;
+  --bt-bows-t: 23px;
+  --bt-bows-w: 43px;
+  --bt-bows-h: 49px;
   --bt-tr: var(--bt-art-tiger);
-  --bt-tr-r: -14.6px;
-  --bt-tr-t: -33.1px;
-  --bt-tr-w: 91.1px;
-  --bt-tr-h: 95.6px;
+  --bt-tr-r: -15px;
+  --bt-tr-t: -33px;
+  --bt-tr-w: 91px;
+  --bt-tr-h: 96px;
   --bt-bl: var(--bt-art-bears);
-  --bt-bl-l: -5.8px;
-  --bt-bl-b: -6.6px;
-  --bt-bl-w: 68.1px;
-  --bt-bl-h: 42.9px;
+  --bt-bl-l: -6px;
+  --bt-bl-b: -7px;
+  --bt-bl-w: 68px;
+  --bt-bl-h: 43px;
   --bt-gl: var(--bt-art-glasses);
   --bt-gl-r: -7px;
   --bt-gl-b: -14px;
   --bt-gl-w: 62px;
-  --bt-gl-h: 41.6px;
+  --bt-gl-h: 42px;
   --bt-star: var(--bt-art-star);
-  --bt-star-r: 59.5px;
-  --bt-star-b: -8.8px;
-  --bt-star-w: 22.6px;
-  --bt-star-h: 22.6px;
+  --bt-star-r: 60px;
+  --bt-star-b: -9px;
+  --bt-star-w: 23px;
+  --bt-star-h: 23px;
   --bt-tr-anim: bt-tiger;
 }
+
 .chat-line__message:is(:has(.chat-badge:is([alt="VIP" i], [aria-label^="VIP" i]))) {
   --bt-fill: #FFE9F2;
   --bt-stroke: #975D48;
@@ -1058,32 +1497,33 @@ body { overflow: hidden !important; }
   --bt-rib-top: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-top-standard.svg");
   --bt-rib-bot: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-bottom-standard.svg");
   --bt-bows: var(--bt-art-bows);
-  --bt-bows-l: -32.6px;
-  --bt-bows-t: 23.1px;
-  --bt-bows-w: 43.4px;
-  --bt-bows-h: 49.2px;
+  --bt-bows-l: -33px;
+  --bt-bows-t: 23px;
+  --bt-bows-w: 43px;
+  --bt-bows-h: 49px;
   --bt-tr: var(--bt-art-tiger);
-  --bt-tr-r: -14.6px;
-  --bt-tr-t: -33.1px;
-  --bt-tr-w: 91.1px;
-  --bt-tr-h: 95.6px;
+  --bt-tr-r: -15px;
+  --bt-tr-t: -33px;
+  --bt-tr-w: 91px;
+  --bt-tr-h: 96px;
   --bt-bl: var(--bt-art-bears);
-  --bt-bl-l: -5.8px;
-  --bt-bl-b: -6.6px;
-  --bt-bl-w: 68.1px;
-  --bt-bl-h: 42.9px;
+  --bt-bl-l: -6px;
+  --bt-bl-b: -7px;
+  --bt-bl-w: 68px;
+  --bt-bl-h: 43px;
   --bt-gl: var(--bt-art-glasses);
   --bt-gl-r: -7px;
   --bt-gl-b: -14px;
   --bt-gl-w: 62px;
-  --bt-gl-h: 41.6px;
+  --bt-gl-h: 42px;
   --bt-star: var(--bt-art-star);
-  --bt-star-r: 59.5px;
-  --bt-star-b: -8.8px;
-  --bt-star-w: 22.6px;
-  --bt-star-h: 22.6px;
+  --bt-star-r: 60px;
+  --bt-star-b: -9px;
+  --bt-star-w: 23px;
+  --bt-star-h: 23px;
   --bt-tr-anim: bt-tiger;
 }
+
 .chat-line__message:has(.chat-badge:is([alt*="Moderator" i], [aria-label*="Moderator" i])) {
   --bt-fill: #975D48;
   --bt-stroke: #713232;
@@ -1096,33 +1536,36 @@ body { overflow: hidden !important; }
   --bt-rib-top: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-top-mod.svg");
   --bt-rib-bot: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-bottom-mod.svg");
   --bt-bows: var(--bt-art-bows);
-  --bt-bows-l: -32.6px;
-  --bt-bows-t: 23.1px;
-  --bt-bows-w: 43.4px;
-  --bt-bows-h: 49.2px;
+  --bt-bows-l: -33px;
+  --bt-bows-t: 23px;
+  --bt-bows-w: 43px;
+  --bt-bows-h: 49px;
   --bt-tr: var(--bt-art-topbears);
-  --bt-tr-r: -17.1px;
-  --bt-tr-t: -22.2px;
-  --bt-tr-w: 55.3px;
-  --bt-tr-h: 76.3px;
+  --bt-tr-r: -17px;
+  --bt-tr-t: -22px;
+  --bt-tr-w: 55px;
+  --bt-tr-h: 76px;
   --bt-bl: var(--bt-art-darkbow);
-  --bt-bl-l: -13.8px;
-  --bt-bl-b: -12.2px;
-  --bt-bl-w: 53.8px;
-  --bt-bl-h: 38.7px;
+  --bt-bl-l: -14px;
+  --bt-bl-b: -12px;
+  --bt-bl-w: 54px;
+  --bt-bl-h: 39px;
   --bt-gl: var(--bt-art-glasses);
   --bt-gl-r: -7px;
   --bt-gl-b: -14px;
   --bt-gl-w: 62px;
-  --bt-gl-h: 41.6px;
+  --bt-gl-h: 42px;
   --bt-star: var(--bt-art-star);
-  --bt-star-r: 59.5px;
-  --bt-star-b: -8.8px;
-  --bt-star-w: 22.6px;
-  --bt-star-h: 22.6px;
+  --bt-star-r: 60px;
+  --bt-star-b: -9px;
+  --bt-star-w: 23px;
+  --bt-star-h: 23px;
   --bt-tr-anim: bt-sway;
 }
-.chat-line__message:is(:has(.chat-badge:is([alt*="Broadcaster" i], [aria-label*="Broadcaster" i])), :has([data-a-user="yunohanaki" i]), :has(.chat-author__display-name[data-a-user="yunohanaki" i])) {
+
+.chat-line__message:is(:has(.chat-badge:is([alt*="Broadcaster" i], [aria-label*="Broadcaster" i])),
+                       :has([data-a-user="yunohanaki" i]),
+                       :has(.chat-author__display-name[data-a-user="yunohanaki" i])) {
   --bt-fill: #D6CAFF;
   --bt-stroke: #6A51C0;
   --bt-text: #6A51C0;
@@ -1130,47 +1573,47 @@ body { overflow: hidden !important; }
   --bt-tag: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-tag-streamer.svg");
   --bt-pat: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-plaid.svg");
   --bt-pat-size: 54px 54px;
-  --bt-pat-pos: 45.6px 48.0px;
+  --bt-pat-pos: 46px 48px;
   --bt-rib-top: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-top-streamer.svg");
   --bt-rib-bot: url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-bottom-streamer.svg");
   --bt-bows: var(--bt-art-bows);
-  --bt-bows-l: -32.6px;
-  --bt-bows-t: 23.1px;
-  --bt-bows-w: 43.4px;
-  --bt-bows-h: 49.2px;
+  --bt-bows-l: -33px;
+  --bt-bows-t: 23px;
+  --bt-bows-w: 43px;
+  --bt-bows-h: 49px;
   --bt-tr: var(--bt-art-topbears);
-  --bt-tr-r: -17.1px;
-  --bt-tr-t: -22.2px;
-  --bt-tr-w: 55.3px;
-  --bt-tr-h: 76.3px;
+  --bt-tr-r: -17px;
+  --bt-tr-t: -22px;
+  --bt-tr-w: 55px;
+  --bt-tr-h: 76px;
   --bt-bl: var(--bt-art-darkbow);
-  --bt-bl-l: -13.8px;
-  --bt-bl-b: -12.2px;
-  --bt-bl-w: 53.8px;
-  --bt-bl-h: 38.7px;
+  --bt-bl-l: -14px;
+  --bt-bl-b: -12px;
+  --bt-bl-w: 54px;
+  --bt-bl-h: 39px;
   --bt-gl: var(--bt-art-glasses);
   --bt-gl-r: -7px;
   --bt-gl-b: -14px;
   --bt-gl-w: 62px;
-  --bt-gl-h: 41.6px;
+  --bt-gl-h: 42px;
   --bt-star: var(--bt-art-star);
-  --bt-star-r: 59.5px;
-  --bt-star-b: -8.8px;
-  --bt-star-w: 22.6px;
-  --bt-star-h: 22.6px;
+  --bt-star-r: 60px;
+  --bt-star-b: -9px;
+  --bt-star-w: 23px;
+  --bt-star-h: 23px;
   --bt-tr-anim: bt-sway;
 }
 
-/* ---------- subs, resubs, gift subs, raids, announcements (Resub_chat design) ---------- */
+/* ---------- subs, resubs, gift subs, raids, announcements ---------- */
 :is(.user-notice-line, .announcement-line, .chat-line__raid) {
   display: block !important;
   position: relative;
   margin: 50px 22px 26px 18px !important;
-  padding: 22.3px 90px 22px 31.4px !important;
+  padding: 22px 90px 22px 31px !important;
   min-height: 112px;
   box-sizing: border-box;
   border: 3px solid #713232 !important;
-  border-radius: 21.5px !important;
+  border-radius: 22px !important;
   background:
     url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-bottom-sub.svg") right bottom / 180px 160px no-repeat,
     url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-top-sub.svg") right top / 180px 160px no-repeat,
@@ -1187,84 +1630,110 @@ body { overflow: hidden !important; }
   box-shadow: none !important;
   animation: bt-pop .55s cubic-bezier(.2, 1.5, .4, 1) both;
 }
-:is(.user-notice-line, .announcement-line, .chat-line__raid) *:not(.chat-line__message, .chat-line__message *) {
+
+:is(.user-notice-line,
+    .announcement-line,
+    .chat-line__raid) *:not(.chat-line__message, .chat-line__message *) {
   color: #FFFDE5 !important;
   background-color: transparent !important;
   border-color: transparent !important;
   font-family: inherit !important;
   position: static !important;
 }
+
 /* purple + yellow bears top-right */
 :is(.user-notice-line, .announcement-line, .chat-line__raid)::before {
   content: "";
   position: absolute;
-  right: -17.1px; top: -22.2px; width: 55.3px; height: 76.3px;
+  right: -17px;
+  top: -22px;
+  width: 55px;
+  height: 76px;
   z-index: 3;
   background: var(--bt-art-topbears) center / contain no-repeat;
   transform-origin: 50% 85%;
-  animation: bt-peek .7s cubic-bezier(.2, 1.5, .4, 1) .15s both, bt-sway 3.2s ease-in-out 1.2s infinite;
+  animation:
+    bt-peek .7s cubic-bezier(.2, 1.5, .4, 1) .15s both,
+    bt-sway 3.2s ease-in-out 1.2s infinite;
   animation-play-state: running, var(--bt-idle);
   pointer-events: none;
 }
+
 /* each corner piece moves on its own, same as the chat messages */
 /* bows top-left */
 :is(.user-notice-line, .announcement-line, .chat-line__raid)::after {
   content: "";
   position: absolute;
-  left: -9.9px; top: -19.1px; width: 43.4px; height: 49.2px;
+  left: -10px;
+  top: -19px;
+  width: 43px;
+  height: 49px;
   z-index: 3;
   background: var(--bt-art-bows) center / contain no-repeat;
   transform-origin: 65% 55%;
   animation: bt-wiggle .9s ease-in-out .35s both;
   pointer-events: none;
 }
+
 /* bears bottom-left */
 :is(.user-notice-line, .announcement-line, .chat-line__raid) > :first-child::before {
   content: "";
   position: absolute;
-  left: -15.8px; bottom: -11.9px; width: 68.1px; height: 42.9px;
+  left: -16px;
+  bottom: -12px;
+  width: 68px;
+  height: 43px;
   z-index: 3;
   background: var(--bt-art-bears) center / contain no-repeat;
   transform-origin: 50% 100%;
   animation: bt-hop .5s cubic-bezier(.2, 1.6, .4, 1) .3s both;
   pointer-events: none;
 }
+
 /* glasses bottom-right */
 :is(.user-notice-line, .announcement-line, .chat-line__raid) > :first-child::after {
   content: "";
   position: absolute;
-  right: -7px; bottom: -14.7px; width: 62px; height: 41.6px;
+  right: -7px;
+  bottom: -15px;
+  width: 62px;
+  height: 42px;
   z-index: 3;
   background: var(--bt-art-glasses) center / contain no-repeat;
   transform-origin: 50% 60%;
   animation: bt-glasses .55s cubic-bezier(.2, 1.6, .4, 1) .4s both;
   pointer-events: none;
 }
+
 /* sparkle */
 :is(.user-notice-line, .announcement-line, .chat-line__raid) > :first-child > :first-child::after {
   content: "";
   position: absolute;
-  right: 56.5px; bottom: -12.5px; width: 22.6px; height: 22.6px;
+  right: 57px;
+  bottom: -13px;
+  width: 23px;
+  height: 23px;
   z-index: 3;
   background: var(--bt-art-star) center / contain no-repeat;
-  animation: bt-spin-in .6s cubic-bezier(.2, 1.5, .4, 1) .5s both, bt-twinkle 2.6s ease-in-out 1.3s infinite;
+  animation:
+    bt-spin-in .6s cubic-bezier(.2, 1.5, .4, 1) .5s both,
+    bt-twinkle 2.6s ease-in-out 1.3s infinite;
   animation-play-state: running, var(--bt-idle);
   pointer-events: none;
 }
 
-/* subs and gift subs without a message: Gifted_chat design */
-
+/* subs and gift subs without a message */
 .user-notice-line:not(:has(.chat-line__message)) {
   position: relative;
   margin: 34px 22px 26px 18px !important;
-  padding: 27.5px 84px 26.5px 46.2px !important;
+  padding: 28px 84px 27px 46px !important;
   min-height: 106px;
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
   box-sizing: border-box;
   border: 3px solid #8C242E !important;
-  border-radius: 21.5px !important;
+  border-radius: 22px !important;
   background:
     url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-bottom-mod.svg") right bottom / 180px 160px no-repeat,
     url("https://raw.githubusercontent.com/melononono/css/refs/heads/main/yuno-ribbon-top-mod.svg") right top / 180px 160px no-repeat,
@@ -1281,55 +1750,95 @@ body { overflow: hidden !important; }
   box-shadow: none !important;
   animation: bt-pop .55s cubic-bezier(.2, 1.5, .4, 1) both;
 }
-.user-notice-line:not(:has(.chat-line__message)) * { position: static !important; background-color: transparent !important; }
-.user-notice-line:not(:has(.chat-line__message)) :is(b, strong) { font-weight: 400 !important; }
+
+.user-notice-line:not(:has(.chat-line__message)) * {
+  position: static !important;
+  background-color: transparent !important;
+}
+
+.user-notice-line:not(:has(.chat-line__message)) :is(b, strong) {
+  font-weight: 400 !important;
+}
+
 /* purple + yellow bears top-right */
 .user-notice-line:not(:has(.chat-line__message))::before {
-  content: ""; position: absolute;
-  right: -17.1px; top: -22.2px; width: 55.3px; height: 76.3px;
-  z-index: 3; background: var(--bt-art-topbears) center / contain no-repeat;
+  content: "";
+  position: absolute;
+  right: -17px;
+  top: -22px;
+  width: 55px;
+  height: 76px;
+  z-index: 3;
+  background: var(--bt-art-topbears) center / contain no-repeat;
   transform-origin: 50% 85%;
-  animation: bt-peek .7s cubic-bezier(.2, 1.5, .4, 1) .15s both, bt-sway 3.2s ease-in-out 1.2s infinite;
-  animation-play-state: running, var(--bt-idle);
-  pointer-events: none;
-}
-/* bows top-left */
-.user-notice-line:not(:has(.chat-line__message))::after {
-  content: ""; position: absolute;
-  left: -9.9px; top: -19.1px; width: 43.4px; height: 49.2px;
-  z-index: 3; background: var(--bt-art-bows) center / contain no-repeat;
-  transform-origin: 65% 55%;
-  animation: bt-wiggle .9s ease-in-out .35s both;
-  pointer-events: none;
-}
-/* dark bow bottom-left */
-.user-notice-line:not(:has(.chat-line__message)) > :first-child::before {
-  content: ""; position: absolute;
-  left: -16.8px; bottom: -15.2px; width: 53.8px; height: 38.7px;
-  z-index: 3; background: var(--bt-art-darkbow) center / contain no-repeat;
-  transform-origin: 50% 100%;
-  animation: bt-hop .5s cubic-bezier(.2, 1.6, .4, 1) .3s both;
-  pointer-events: none;
-}
-/* glasses bottom-right */
-.user-notice-line:not(:has(.chat-line__message)) > :first-child::after {
-  content: ""; position: absolute;
-  right: -7px; bottom: -14px; width: 62px; height: 41.6px;
-  z-index: 3; background: var(--bt-art-glasses) center / contain no-repeat;
-  transform-origin: 50% 60%;
-  animation: bt-glasses .55s cubic-bezier(.2, 1.6, .4, 1) .4s both;
-  pointer-events: none;
-}
-/* sparkle */
-.user-notice-line:not(:has(.chat-line__message)) > :first-child > :first-child::after {
-  content: ""; position: absolute;
-  right: 56.5px; bottom: -11.8px; width: 22.6px; height: 22.6px;
-  z-index: 3; background: var(--bt-art-star) center / contain no-repeat;
-  animation: bt-spin-in .6s cubic-bezier(.2, 1.5, .4, 1) .5s both, bt-twinkle 2.6s ease-in-out 1.3s infinite;
+  animation:
+    bt-peek .7s cubic-bezier(.2, 1.5, .4, 1) .15s both,
+    bt-sway 3.2s ease-in-out 1.2s infinite;
   animation-play-state: running, var(--bt-idle);
   pointer-events: none;
 }
 
+/* bows top-left */
+.user-notice-line:not(:has(.chat-line__message))::after {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: -19px;
+  width: 43px;
+  height: 49px;
+  z-index: 3;
+  background: var(--bt-art-bows) center / contain no-repeat;
+  transform-origin: 65% 55%;
+  animation: bt-wiggle .9s ease-in-out .35s both;
+  pointer-events: none;
+}
+
+/* dark bow bottom-left */
+.user-notice-line:not(:has(.chat-line__message)) > :first-child::before {
+  content: "";
+  position: absolute;
+  left: -17px;
+  bottom: -15px;
+  width: 54px;
+  height: 39px;
+  z-index: 3;
+  background: var(--bt-art-darkbow) center / contain no-repeat;
+  transform-origin: 50% 100%;
+  animation: bt-hop .5s cubic-bezier(.2, 1.6, .4, 1) .3s both;
+  pointer-events: none;
+}
+
+/* glasses bottom-right */
+.user-notice-line:not(:has(.chat-line__message)) > :first-child::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  bottom: -14px;
+  width: 62px;
+  height: 42px;
+  z-index: 3;
+  background: var(--bt-art-glasses) center / contain no-repeat;
+  transform-origin: 50% 60%;
+  animation: bt-glasses .55s cubic-bezier(.2, 1.6, .4, 1) .4s both;
+  pointer-events: none;
+}
+
+/* sparkle */
+.user-notice-line:not(:has(.chat-line__message)) > :first-child > :first-child::after {
+  content: "";
+  position: absolute;
+  right: 57px;
+  bottom: -12px;
+  width: 23px;
+  height: 23px;
+  z-index: 3;
+  background: var(--bt-art-star) center / contain no-repeat;
+  animation:
+    bt-spin-in .6s cubic-bezier(.2, 1.5, .4, 1) .5s both,
+    bt-twinkle 2.6s ease-in-out 1.3s infinite;
+  animation-play-state: running, var(--bt-idle);
+  pointer-events: none;
+}
 
 /* the resub's own message: off-white bubble, dark tag, bows top-right */
 .user-notice-line .chat-line__message {
@@ -1342,10 +1851,10 @@ body { overflow: hidden !important; }
   --bt-rib-top: none !important;
   --bt-rib-bot: none !important;
   --bt-tr: var(--bt-art-ibows) !important;
-  --bt-tr-r: -11.3px !important;
-  --bt-tr-t: -13.5px !important;
-  --bt-tr-w: 43.4px !important;
-  --bt-tr-h: 49.2px !important;
+  --bt-tr-r: -11px !important;
+  --bt-tr-t: -14px !important;
+  --bt-tr-w: 43px !important;
+  --bt-tr-h: 49px !important;
   --bt-tr-anim: bt-none !important;
   --bt-bl: none !important;
   --bt-gl: none !important;
@@ -1354,81 +1863,186 @@ body { overflow: hidden !important; }
   margin: 10px -58px 7px -6px !important;
   animation: none !important;
 }
+
 .user-notice-line .chat-line__message::before,
 .user-notice-line .chat-line__message::after,
 .user-notice-line .chat-line__message :is([data-a-target="chat-line-message-body"], .message)::after,
-.user-notice-line .chat-line__username-container::after { content: none !important; }
-.user-notice-line .chat-line__username-container {
-  height: 46.9px !important;
-  min-width: 144px !important;
-  margin: 0 0 -17.1px 6px !important;
-  padding: 19.8px 19px 8.1px 19px !important;
-  border-image-width: 18.8px 72px 7px 72px !important;
+.user-notice-line .chat-line__username-container::after {
+  content: none !important;
 }
+
+.user-notice-line .chat-line__username-container {
+  height: 47px !important;
+  min-width: 144px !important;
+  margin: 0 0 -17px 6px !important;
+  padding: 20px 19px 8px 19px !important;
+  border-image-width: 19px 72px 7px 72px !important;
+}
+
 .user-notice-line :is(.chat-line__username, .chat-line__username *, .chat-author__display-name) {
   font-size: 16px !important;
   line-height: 19px !important;
 }
+
 .user-notice-line .chat-line__message :is([data-a-target="chat-line-message-body"], .message) {
-  padding: 30.3px 60px 26.6px 20.9px !important;
+  padding: 30px 60px 27px 21px !important;
   font-size: 20px !important;
   line-height: 25px !important;
 }
-.user-notice-line .chat-line__message :is([data-a-target="chat-line-message-body"], .message)::before { animation: bt-wiggle .9s ease-in-out .35s both !important; transform-origin: 40% 40%; }
+
+.user-notice-line .chat-line__message :is([data-a-target="chat-line-message-body"],
+                                          .message)::before {
+  animation: bt-wiggle .9s ease-in-out .35s both !important;
+  transform-origin: 40% 40%;
+}
 
 /* ---------- motion ---------- */
 @keyframes bt-pop {
-  from { opacity: 0; transform: translateY(16px) scale(.94); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
+
 @keyframes bt-wiggle {
-  0%, 100% { transform: rotate(0); }
-  25% { transform: rotate(-14deg) scale(1.1); }
-  55% { transform: rotate(9deg); }
-  80% { transform: rotate(-3deg); }
+  0%, 100% {
+    transform: rotate(0);
+  }
+
+  25% {
+    transform: rotate(-14deg) scale(1.1);
+  }
+
+  55% {
+    transform: rotate(9deg);
+  }
+
+  80% {
+    transform: rotate(-3deg);
+  }
 }
+
 @keyframes bt-peek {
-  from { transform: translateY(26px) scale(.6); opacity: 0; }
-  to   { transform: none; opacity: 1; }
+  from {
+    transform: translateY(26px) scale(.6);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
+
 @keyframes bt-hop {
-  from { transform: translateY(12px) scale(.5); opacity: 0; }
-  to   { transform: none; opacity: 1; }
+  from {
+    transform: translateY(12px) scale(.5);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
+
 @keyframes bt-glasses {
-  from { transform: translateX(14px) rotate(25deg) scale(.6); opacity: 0; }
-  to   { transform: none; opacity: 1; }
+  from {
+    transform: translateX(14px) rotate(25deg) scale(.6);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
+
 @keyframes bt-spin-in {
-  from { transform: rotate(-180deg) scale(0); opacity: 0; }
-  to   { transform: none; opacity: 1; }
+  from {
+    transform: rotate(-180deg) scale(0);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
+
 /* idle loops */
 @keyframes bt-tiger {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  50% { transform: translateY(-3px) rotate(-3deg); }
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  50% {
+    transform: translateY(-3px) rotate(-3deg);
+  }
 }
+
 @keyframes bt-sway {
-  0%, 100% { transform: rotate(0); }
-  30% { transform: rotate(-6deg); }
-  65% { transform: rotate(4deg); }
+  0%, 100% {
+    transform: rotate(0);
+  }
+
+  30% {
+    transform: rotate(-6deg);
+  }
+
+  65% {
+    transform: rotate(4deg);
+  }
 }
+
 @keyframes bt-twinkle {
-  0%, 70%, 100% { transform: scale(1) rotate(0); }
-  80% { transform: scale(1.35) rotate(20deg); }
-  90% { transform: scale(.9) rotate(-8deg); }
+  0%, 70%, 100% {
+    transform: scale(1) rotate(0);
+  }
+
+  80% {
+    transform: scale(1.35) rotate(20deg);
+  }
+
+  90% {
+    transform: scale(.9) rotate(-8deg);
+  }
 }
-@keyframes bt-none { }
+
+@keyframes bt-none {
+}
+
 @keyframes bt-fade {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
+
 @keyframes bt-shine {
-  from { background-position: -160% 0, 0 0; }
-  to   { background-position: 260% 0, 0 0; }
+  from {
+    background-position: -160% 0, 0 0;
+  }
+
+  to {
+    background-position: 260% 0, 0 0;
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+  }
 }
 </style>
 <style>
