@@ -1803,6 +1803,9 @@ if (P.has('demo')){
   for (let i = 0; i < 4; i++) one();
   setInterval(one, 1800);
 }
+/* message text size: &fs=26 (12-48 px) */
+window.yunoSetFont = px => { px = +px; if (px >= 12 && px <= 48) document.documentElement.style.setProperty('--bt-size', px + 'px'); };
+if (P.get('fs')) window.yunoSetFont(P.get('fs'));
 window.__yunoTest = {twitchLine, ytItem};
 if (TW_CHANNEL) connectTwitch();
 if (YT_KEY && (YT_VIDEO || YT_CHANNEL)) connectYouTube();
