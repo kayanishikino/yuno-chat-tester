@@ -1478,7 +1478,7 @@ const TW_CHANNEL = (P.get('channel') || '').trim().toLowerCase().replace(/^#/, '
 const YT_KEY = (P.get('ytkey') || '').trim();
 const YT_VIDEO = (P.get('yt') || '').trim();
 const YT_CHANNEL = (P.get('ytchannel') || '').trim();
-const YT_POLL = Math.max(5, +(P.get('ytpoll') || 12)) * 1000;
+const YT_POLL = Math.max(5, +(P.get('ytpoll') || 15)) * 1000;
 const items = document.getElementById('items');
 const CHANNEL = 'Yuno Hanaki', TW_LOGIN = 'yunohanaki';
 const TIERS = ['#1e88e5','#00e5ff','#1de9b6','#ffca28','#f57c00','#e91e63','#e62117'];
@@ -1779,10 +1779,34 @@ async function connectYouTube(){
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+/* ---------- demo mode: pretend chatters, for previews (?demo=1, &bg=1 adds a backdrop) ---------- */
+if (P.has('demo')){
+  if (P.get('bg') === '1'){ document.documentElement.style.setProperty('background', 'linear-gradient(160deg,#3b2f4f,#5a4570)', 'important'); document.body.style.setProperty('background', 'transparent', 'important'); }
+  const N = ['beretbear','tigerplush_fan','honeybun_42','plaidpatrol','glasses.exe','kumakuma','Buno Bananaki','sleepy_cub'];
+  const M = ['hiii Yuno!!','the tiger plush is so cute','LET\'S GOOO','ohanaki!','good morning chat','that was so clean','bear hug time','lol'];
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const tw = o => Object.assign({type: 'twitch', chatname: pick(N).replace(/\s/g, '_'), chatmessage: esc(pick(M)), event: 'message'}, o);
+  const yt = o => Object.assign({type: 'youtube', chatname: '@' + pick(N).replace(/\s/g, ''), chatmessage: pick(M), textonly: true}, o);
+  const kinds = [
+    [30, () => tw({})], [30, () => yt({})], [6, () => tw({isSubscriber: true})], [6, () => yt({isMember: true})],
+    [4, () => tw({isModerator: true})], [4, () => yt({isModerator: true})], [3, () => tw({vip: true})],
+    [2, () => tw({chatname: 'YunoHanaki', isOwner: true})], [2, () => yt({chatname: 'Yuno Hanaki', isOwner: true})],
+    [3, () => yt({hasDonation: 'CA$' + pick(['2.00','5.00','10.00','20.00','50.00']), color: 1 + Math.floor(Math.random() * 7)})],
+    [2, () => tw({event: 'bits', bits: 500, hasDonation: '500 bits'})],
+    [2, () => yt({event: 'sponsorship', chatmessage: ''})], [2, () => yt({event: 'membermilestone', subtitle: '6 months'})],
+    [1, () => yt({event: 'giftpurchase', membership: 'Gifted 5', chatmessage: ''})],
+    [2, () => tw({event: 'resub', months: 6, methods: {plan: '1000'}})], [1, () => tw({event: 'raid', viewers: 42, chatmessage: ''})]
+  ];
+  const total = kinds.reduce((t, k) => t + k[0], 0);
+  let n = 0;
+  const one = () => { let r = Math.random() * total; for (const [w, f] of kinds){ if ((r -= w) < 0) return add({...f(), id: 'demo' + (n++)}); } };
+  for (let i = 0; i < 4; i++) one();
+  setInterval(one, 1800);
+}
 window.__yunoTest = {twitchLine, ytItem};
 if (TW_CHANNEL) connectTwitch();
 if (YT_KEY && (YT_VIDEO || YT_CHANNEL)) connectYouTube();
-if (!TW_CHANNEL && !YT_KEY && !window.YUNO_PREVIEW){
+if (!TW_CHANNEL && !YT_KEY && !window.YUNO_PREVIEW && !P.has('demo')){
   const h = document.createElement('div'); h.id = 'help';
   h.innerHTML = 'Add your chats to the link, e.g. <b>combined.html?channel=yourtwitch&amp;ytkey=YOUR_KEY&amp;ytchannel=UC…</b>';
   document.body.appendChild(h);
