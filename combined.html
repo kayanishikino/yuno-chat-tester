@@ -1783,7 +1783,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 if (P.has('demo')){
   if (P.get('bg') === '1'){ document.documentElement.style.setProperty('background', 'linear-gradient(160deg,#3b2f4f,#5a4570)', 'important'); document.body.style.setProperty('background', 'transparent', 'important'); }
   const N = ['beretbear','tigerplush_fan','honeybun_42','plaidpatrol','glasses.exe','kumakuma','Buno Bananaki','sleepy_cub'];
-  const M = ['hiii Yuno!!','the tiger plush is so cute','LET\'S GOOO','ohanaki!','good morning chat','that was so clean','bear hug time','lol'];
+  const M = ['hiii Yuno!!','Toby is so cute','LET\'S GOOO','ohanaki!','good morning chat','that was so clean','bear hug time','lol'];
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const tw = o => Object.assign({type: 'twitch', chatname: pick(N).replace(/\s/g, '_'), chatmessage: esc(pick(M)), event: 'message'}, o);
   const yt = o => Object.assign({type: 'youtube', chatname: '@' + pick(N).replace(/\s/g, ''), chatmessage: pick(M), textonly: true}, o);
